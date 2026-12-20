@@ -23,6 +23,9 @@ MapMotionService.start()
 
 local RaceService = require(script.Services.RaceService)
 local RoundService = require(script.Services.RoundService)
+local GateService = require(script.Services.GateService)
 
 RaceService.init()
+GateService.init()
+RoundService.addRaceHook(GateService)
 RoundService.init()

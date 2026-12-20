@@ -14,10 +14,11 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 | 3 | `CheckpointTracker`, `MovementGuard` |
 | 4 | `Ranking` (peringkat seri, DNF, format hasil) |
 | 5 | `RoundStateMachine` |
-| 6 | Sebagian: `rokit.toml` (Rojo 7.6.1, Lune 0.11.2), tes 44/0, cek `--!strict` bersih. **Menunggu:** panitia menyambung Rojo ke Studio & melaporkan Script Analysis. |
-| 7 | Kode selesai: `MapBuilder` (build + validate, 243 instance, 0 masalah di Lune), `MapMotionService`, `MapRules` (+3 tes). **Menunggu:** playtest panitia. |
-| 8 | Kode selesai: `Types`, `Remotes`, `RaceService`, `RoundService`, HUD. **Menunggu:** playtest Local Server 2 pemain. |
-| 9–11 | Belum |
+| 6 | `rokit.toml` (Rojo 7.6.1, Lune 0.11.2), tes hijau, cek `--!strict` bersih, Rojo tersambung ke Studio. ✅ |
+| 7 | `MapBuilder` (build + validate), `MapMotionService`, `MapRules` (+3 tes). Playtest panitia: sesuai. ✅ |
+| 8 | `Types`, `Remotes`, `RaceService`, `RoundService`, HUD. Playtest Local Server 2 pemain: sesuai. ✅ |
+| 9 | Kode selesai: `GateService`, `RateLimit`, UI soal, dompet di HUD. **Menunggu:** playtest 2 pemain. |
+| 10–11 | Belum |
 
 ## Cara cek tanpa Studio
 
@@ -63,6 +64,10 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
   pembalap yang keluar sebelum finis dihapus dari hasil.
 - Pemain yang jatuh ke KillZone tidak dibunuh, melainkan dipindah ke checkpoint terakhir
   (stopwatch tetap jalan). Penonton yang jatuh dikembalikan ke lobby.
+- Gerbang: pijakan Gerbang 1 hanya berlaku setelah Checkpoint 1, pijakan Gerbang 2 setelah
+  Checkpoint 2. Jawaban soal hanya diterima dalam 40 stud dari pijakan Gerbang 2 dan dibatasi
+  4/detik per pemain (`RateLimit`). Koin pemicu "lebih dari Rp100" diabaikan 1,5 detik agar tidak
+  langsung terambil lagi. Koin disembunyikan di klien dengan `Transparency` (tidak direplikasi).
 - Tambahan di lobby: papan aturan dan papan `RoundBoard` (hasil ronde terakhir, diisi Task 10).
 
 ## Penyesuaian Task 6 untuk sesi lokal

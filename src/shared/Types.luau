@@ -22,4 +22,12 @@ export type PlayerFinishedPayload = { userId: number, displayName: string, ms: n
 -- Results (server → semua).
 export type ResultsPayload = { roundNumber: number, competitionMode: boolean, lines: { string } }
 
+-- ShowQuestion (server → satu pemain). Kunci jawaban tidak pernah dikirim.
+export type QuestionPayload = { id: number, a: string, b: string }
+
+-- Penalty (server → satu pemain): tertahan sampai penaltyUntil (waktu server).
+export type PenaltyPayload = { penaltyUntil: number }
+
+export type GateId = "Gate1" | "Gate2"
+
 return {}
