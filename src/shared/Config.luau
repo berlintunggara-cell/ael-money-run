@@ -6,6 +6,7 @@ local Config = {
 	MAX_PLAYERS = 30,
 	MIN_PLAYERS_AUTOSTART = 2,
 	INTERMISSION_SECONDS = 30,
+	STUDIO_INTERMISSION_SECONDS = 5, -- hanya di Studio, agar playtest tidak menunggu 30 detik
 	COUNTDOWN_SECONDS = 3,
 	RACE_MAX_SECONDS = 480,
 	RESULTS_SECONDS = 15,

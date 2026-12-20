@@ -16,7 +16,8 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 | 5 | `RoundStateMachine` |
 | 6 | Sebagian: `rokit.toml` (Rojo 7.6.1, Lune 0.11.2), tes 44/0, cek `--!strict` bersih. **Menunggu:** panitia menyambung Rojo ke Studio & melaporkan Script Analysis. |
 | 7 | Kode selesai: `MapBuilder` (build + validate, 243 instance, 0 masalah di Lune), `MapMotionService`, `MapRules` (+3 tes). **Menunggu:** playtest panitia. |
-| 8–11 | Belum |
+| 8 | Kode selesai: `Types`, `Remotes`, `RaceService`, `RoundService`, HUD. **Menunggu:** playtest Local Server 2 pemain. |
+| 9–11 | Belum |
 
 ## Cara cek tanpa Studio
 
@@ -48,6 +49,20 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 - Platform bergerak & spinner memakai `PrismaticConstraint`/`HingeConstraint` (server-owned),
   hanya aktif saat game berjalan; conveyor memakai `AssemblyLinearVelocity`.
 - Bila `Workspace.Map` belum ada saat Play, server membangunnya otomatis (dengan peringatan).
+- Remote tambahan `Notice` (server → pemain, teks pesan singkat) untuk pesan seperti
+  "Kumpulkan koin sampai tepat Rp100"; rencana tidak menyediakan remote untuk pesan itu.
+- Payload remote didefinisikan di `src/shared/Types.luau`. `RoundState` ditambah
+  `waitingCount` & `minPlayers` agar HUD bisa menulis "Menunggu pemain (1/2)".
+- Di Studio, jeda lobby memakai `Config.STUDIO_INTERMISSION_SECONDS` (5 detik) lewat
+  `RunService:IsStudio()`, jadi angka 30 di Config tidak perlu diubah-ubah saat tes.
+- Pemain tidak saling bertabrakan (collision group "Pemain"), sehingga semua pembalap bisa
+  start di garis X yang sama (adil) dan tidak saling menghalangi di platform sempit.
+- `RaceService.beginRace` dipanggil saat masuk **Starting** dengan `goAt` = akhir hitung mundur,
+  agar pemain yang reset saat hitung mundur tetap muncul di garis start.
+- Finisher yang keluar sebelum ronde selesai tetap masuk hasil (waktunya sudah sah);
+  pembalap yang keluar sebelum finis dihapus dari hasil.
+- Pemain yang jatuh ke KillZone tidak dibunuh, melainkan dipindah ke checkpoint terakhir
+  (stopwatch tetap jalan). Penonton yang jatuh dikembalikan ke lobby.
 - Tambahan di lobby: papan aturan dan papan `RoundBoard` (hasil ronde terakhir, diisi Task 10).
 
 ## Penyesuaian Task 6 untuk sesi lokal

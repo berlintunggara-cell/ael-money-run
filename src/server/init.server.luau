@@ -1,8 +1,13 @@
 --!strict
 -- Bootstrap server AEL Money Run.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local MapBuilder = require(script.MapBuilder)
 local MapMotionService = require(script.Services.MapMotionService)
+
+Remotes.createAll()
 
 if not workspace:FindFirstChild("Map") then
 	warn("[AEL] Workspace.Map belum ada; membangun map sementara. Bangun dari command bar lalu simpan place.")
@@ -15,3 +20,9 @@ if #problems > 0 then
 end
 
 MapMotionService.start()
+
+local RaceService = require(script.Services.RaceService)
+local RoundService = require(script.Services.RoundService)
+
+RaceService.init()
+RoundService.init()
