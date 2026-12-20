@@ -3,9 +3,9 @@
 Rencana: `docs/superpowers/plans/2026-12-20-ael-money-run.md`
 Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 
-## Status (2026-12-20)
+## Status (2026-12-20, diperbarui sesi Fase 2)
 
-**Fase 1 selesai: Task 1–5.** Semua di `main`, `lune run tests/run` → 44 lulus, 0 gagal.
+**Fase 1 selesai (Task 1–5).** **Fase 2 berjalan.** `lune run tests/run` → 47 lulus, 0 gagal.
 
 | Task | Hasil |
 |---|---|
@@ -14,9 +14,16 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 | 3 | `CheckpointTracker`, `MovementGuard` |
 | 4 | `Ranking` (peringkat seri, DNF, format hasil) |
 | 5 | `RoundStateMachine` |
+| 6 | Sebagian: `rokit.toml` (Rojo 7.6.1, Lune 0.11.2), tes 44/0, cek `--!strict` bersih. **Menunggu:** panitia menyambung Rojo ke Studio & melaporkan Script Analysis. |
+| 7 | Kode selesai: `MapBuilder` (build + validate, 243 instance, 0 masalah di Lune), `MapMotionService`, `MapRules` (+3 tes). **Menunggu:** playtest panitia. |
+| 8–11 | Belum |
 
-**Berikutnya: Task 6** (Fase 2), dikerjakan di sesi Claude Code **lokal** di komputer panitia
-(Windows, DESKTOP-QCBABKF), bukan lewat Remote Control dari cloud.
+## Cara cek tanpa Studio
+
+- Tes logika: `lune run tests/run`
+- Tipe `--!strict` dengan definisi Roblox: `scripts/typecheck.sh` (butuh `luau-lsp` di PATH)
+- Map: `rojo build -o build.rbxl && lune run scripts/mapcheck build.rbxl [keluaran.rbxl]`
+  menjalankan `MapBuilder.build()` + `validate()` di Lune dan bisa menyimpan place berisi kode + map.
 
 ## Keputusan yang sudah diambil (rulings)
 
@@ -28,6 +35,20 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 - Repositori dibuat **publik** oleh penyelenggara. Isi `QuestionBank` (kunci jawaban) bisa
   dibaca siapa saja, jadi sarankan diubah ke Private sebelum lomba.
 - Lune untuk sesi lokal: versi **0.11.2** (sama dengan yang dipakai di Fase 1).
+- Sesi Fase 2 ternyata berjalan di **cloud Linux**, bukan di komputer panitia, dan folder di
+  DESKTOP-QCBABKF tidak tersedia untuk sesi cloud. Kode ditulis & dicek di cloud, di-push ke `main`;
+  panitia menjalankan `git pull` + `rojo serve` di Windows untuk playtest.
+- Rokit tidak bisa memasang alat dari sesi cloud (api.github.com dibatasi), jadi alat diunduh
+  langsung dari rilis GitHub. Rojo dipatok **7.6.1** di `rokit.toml` (Rokit butuh versi persis).
+- Studio Script Analysis diganti sementara dengan `luau-lsp analyze` + definisi Roblox.
+- Hitungan kombinasi koin untuk `validate` dipisah ke modul murni `Logic/MapRules.luau` agar teruji.
+- `Config.PALETTE` ditambah `Cardboard` (kardus) dan `Danger` ("Zona Rugi").
+- Tata letak map: jalur lurus ke +X, lantai di Y = 100, lobby di sekitar (0, 100, 0) berpagar,
+  start X 140, Gerbang 1 X 381, Gerbang 2 X 611, finis X 846, KillZone di Y = 60.
+- Platform bergerak & spinner memakai `PrismaticConstraint`/`HingeConstraint` (server-owned),
+  hanya aktif saat game berjalan; conveyor memakai `AssemblyLinearVelocity`.
+- Bila `Workspace.Map` belum ada saat Play, server membangunnya otomatis (dengan peringatan).
+- Tambahan di lobby: papan aturan dan papan `RoundBoard` (hasil ronde terakhir, diisi Task 10).
 
 ## Penyesuaian Task 6 untuk sesi lokal
 

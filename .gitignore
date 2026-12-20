@@ -3,3 +3,5 @@
 *.rbxlx.lock
 *.rbxl.lock
 sourcemap.json
+.cache/
+build.rbxl

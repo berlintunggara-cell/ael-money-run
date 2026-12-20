@@ -27,6 +27,8 @@ local Config = {
 		Gold = Color3.fromRGB(240, 190, 40),
 		Paper = Color3.fromRGB(245, 245, 240),
 		Navy = Color3.fromRGB(20, 40, 90),
+		Cardboard = Color3.fromRGB(176, 128, 80), -- kardus gudang
+		Danger = Color3.fromRGB(200, 50, 50), -- "Zona Rugi" di bawah jalur
 	},
 }
 
