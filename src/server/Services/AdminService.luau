@@ -37,7 +37,8 @@ function AdminService.isAdmin(player: Player): boolean
 	return false
 end
 
-local function onAdminCommand(player: Player, kind: unknown, on: unknown)
+-- Handler remote AdminCommand (juga dipanggil uji otomatis Studio). Argumen dianggap tak tepercaya.
+function AdminService.handleCommand(player: Player, kind: unknown, on: unknown)
 	if not RateLimit.allow(player, "AdminCommand", 5, 8) then
 		return
 	end
@@ -58,6 +59,10 @@ local function onAdminCommand(player: Player, kind: unknown, on: unknown)
 	end
 end
 
+function AdminService.lastResults(): Types.ResultsPayload?
+	return lastResults
+end
+
 local function sendResults(player: Player)
 	local results = lastResults
 	if results and AdminService.isAdmin(player) then
@@ -66,7 +71,7 @@ local function sendResults(player: Player)
 end
 
 function AdminService.init()
-	Remotes.get("AdminCommand").OnServerEvent:Connect(onAdminCommand)
+	Remotes.get("AdminCommand").OnServerEvent:Connect(AdminService.handleCommand)
 
 	local function onPlayer(player: Player)
 		if AdminService.isAdmin(player) then

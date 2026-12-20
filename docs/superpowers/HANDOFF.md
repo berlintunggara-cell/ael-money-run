@@ -28,6 +28,12 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 - Map: `rojo build -o build.rbxl && lune run scripts/mapcheck build.rbxl [keluaran.rbxl]`
   menjalankan `MapBuilder.build()` + `validate()` di Lune dan bisa menyimpan place berisi kode + map.
 
+## Cara cek di Studio
+
+- Windows: klik dua kali `scripts\mulai-windows.bat` (git pull, rokit install, tes Lune, rojo serve).
+- Uji otomatis playtest Task 8–10: Test → Local Server (2–3 pemain), lalu di command bar jendela
+  **Server**: `require(game.ServerScriptService.Server.Dev.AutoTest).run()`. Hasil LULUS/GAGAL di Output.
+
 ## Keputusan yang sudah diambil (rulings)
 
 - Skrip pembantu skill eksekusi tidak tersedia, sehingga progres dicatat manual (dulu di ledger
@@ -80,6 +86,10 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 - Papan rekor: `UpdateAsync` hanya menulis bila waktu baru lebih cepat; tanpa session lock karena
   nilainya satu angka minimum per pemain (aman dari balapan antarserver). Papan diperbarui tiap
   60 detik dan 8 detik setelah ada kiriman waktu. Waktu ronde lomba juga masuk papan rekor.
+- Uji otomatis `src/server/Dev/AutoTest.luau` (khusus Studio, `assert(RunService:IsStudio())`) memakai
+  fungsi server yang dibuka untuknya: `GateService.submitAnswer/walletTotal/sessionFor`,
+  `AdminService.handleCommand/lastResults`, `RaceService.setMovementGuardEnabled`. Fungsi ini hanya
+  terjangkau dari server; remote tetap memakai handler yang sama (validasi tidak berubah).
 - Papan `RoundBoard` di lobby menampilkan maksimal 12 baris hasil ronde terakhir.
 - Tambahan di lobby: papan aturan dan papan `RoundBoard` (hasil ronde terakhir, diisi Task 10).
 

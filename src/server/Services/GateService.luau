@@ -225,7 +225,8 @@ local function nearGate2(player: Player): boolean
 	return (character:GetPivot().Position - pad.Position).Magnitude <= ANSWER_MAX_DISTANCE
 end
 
-local function onSubmitAnswer(player: Player, choice: unknown)
+-- Handler remote SubmitAnswer (juga dipanggil uji otomatis Studio). Argumen dianggap tak tepercaya.
+function GateService.submitAnswer(player: Player, choice: unknown)
 	if not RateLimit.allow(player, "SubmitAnswer", 4, 6) then
 		return
 	end
@@ -260,6 +261,17 @@ local function onSubmitAnswer(player: Player, choice: unknown)
 		end)
 	end
 	-- "ignored": tidak melakukan apa-apa (spam saat penalti, pilihan selain A/B, tanpa soal).
+end
+
+-- Untuk uji otomatis & diagnosis di server (tidak terjangkau klien).
+function GateService.walletTotal(player: Player): number?
+	local state = states[player]
+	return if state then state.wallet:total() else nil
+end
+
+function GateService.sessionFor(player: Player): QuestionBank.Session?
+	local state = states[player]
+	return if state then state.session else nil
 end
 
 -- Dipanggil RoundService saat masuk Starting.
@@ -314,7 +326,7 @@ function GateService.init()
 		end
 	end
 
-	remoteSubmitAnswer.OnServerEvent:Connect(onSubmitAnswer)
+	remoteSubmitAnswer.OnServerEvent:Connect(GateService.submitAnswer)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		states[player] = nil
 	end)

@@ -33,6 +33,7 @@ local racers: { [Player]: Racer } = {}
 local departedFinishers: { Ranking.Entry } = {}
 local goAt = 0
 local lastKill: { [Player]: number } = {}
+local guardEnabled = true
 
 local startLine: BasePart? = nil
 local finishPart: BasePart? = nil
@@ -242,7 +243,15 @@ local function onKillZone(hit: BasePart)
 	RaceService.teleportTo(player, respawnCFrame(player))
 end
 
+-- Uji otomatis Studio mematikan pemeriksaan gerak sementara karena memindah pemain berkali-kali.
+function RaceService.setMovementGuardEnabled(enabled: boolean)
+	guardEnabled = enabled
+end
+
 local function checkMovement()
+	if not guardEnabled then
+		return
+	end
 	local now = os.clock()
 	for player, racer in racers do
 		if racer.tracker:finishMs() ~= nil then
