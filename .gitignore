@@ -1,0 +1,5 @@
+.superpowers/
+*.rbxl
+*.rbxlx.lock
+*.rbxl.lock
+sourcemap.json
