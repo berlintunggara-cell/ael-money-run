@@ -19,6 +19,8 @@ local Config = {
 	MOVEMENT_CHECK_INTERVAL = 0.5,
 
 	ADMIN_USER_IDS = {} :: { number }, -- diisi panitia, contoh: { 12345678 }
+	-- Hanya berlaku di Studio: pemain uji Test → Local Server memakai UserId -1, -2, ...
+	STUDIO_ADMIN_USER_IDS = { -1 } :: { number },
 
 	LEADERBOARD_STORE = "AEL_BestTime_v1",
 	LEADERBOARD_SIZE = 10,

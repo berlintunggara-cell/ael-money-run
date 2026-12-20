@@ -114,13 +114,14 @@ local function payload(): Types.RoundStatePayload
 		phaseEndsAt = phaseEndsAt(state),
 		waitingCount = #eligiblePlayers(),
 		minPlayers = settings.minPlayers,
+		locked = state.locked,
 	}
 end
 
 -- Kirim RoundState hanya bila isinya berubah.
 local function broadcast()
 	local p = payload()
-	local key = `{p.phase}|{p.roundNumber}|{p.competitionMode}|{p.phaseEndsAt or -1}|{p.waitingCount}`
+	local key = `{p.phase}|{p.roundNumber}|{p.competitionMode}|{p.phaseEndsAt or -1}|{p.waitingCount}|{p.locked}`
 	if key ~= lastSentKey then
 		lastSentKey = key
 		remoteRoundState:FireAllClients(p)

@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local RoundStateStore = require(script.Parent.Parent.RoundStateStore)
 local Types = require(ReplicatedStorage.Shared.Types)
 
 local P = Config.PALETTE
@@ -197,7 +198,7 @@ function QuestionPrompt.start(parentGui: ScreenGui)
 			hide()
 		end
 	end)
-	Remotes.get("RoundState").OnClientEvent:Connect(function(payload: Types.RoundStatePayload)
+	RoundStateStore.subscribe(function(payload: Types.RoundStatePayload)
 		if payload.phase ~= "Racing" then
 			hide()
 		end

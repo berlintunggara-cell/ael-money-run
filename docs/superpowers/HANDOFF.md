@@ -17,8 +17,9 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
 | 6 | `rokit.toml` (Rojo 7.6.1, Lune 0.11.2), tes hijau, cek `--!strict` bersih, Rojo tersambung ke Studio. ✅ |
 | 7 | `MapBuilder` (build + validate), `MapMotionService`, `MapRules` (+3 tes). Playtest panitia: sesuai. ✅ |
 | 8 | `Types`, `Remotes`, `RaceService`, `RoundService`, HUD. Playtest Local Server 2 pemain: sesuai. ✅ |
-| 9 | Kode selesai: `GateService`, `RateLimit`, UI soal, dompet di HUD. **Menunggu:** playtest 2 pemain. |
-| 10–11 | Belum |
+| 9 | `GateService`, `RateLimit`, UI soal, dompet di HUD. Playtest 2 pemain: sesuai. ✅ |
+| 10 | Kode selesai: `LeaderboardService`, `AdminService`, `ResultsScreen`, `AdminPanel`, `RoundStateStore`. **Menunggu:** UserId panitia, Studio API access, playtest 3 pemain. |
+| 11 | Belum |
 
 ## Cara cek tanpa Studio
 
@@ -68,6 +69,18 @@ Rancangan: `docs/superpowers/specs/2026-12-20-ael-money-run-design.md`
   Checkpoint 2. Jawaban soal hanya diterima dalam 40 stud dari pijakan Gerbang 2 dan dibatasi
   4/detik per pemain (`RateLimit`). Koin pemicu "lebih dari Rp100" diabaikan 1,5 detik agar tidak
   langsung terambil lagi. Koin disembunyikan di klien dengan `Transparency` (tidak direplikasi).
+- Admin = `Config.ADMIN_USER_IDS` **atau** pemilik game (bila game milik akun pribadi), ditambah
+  `Config.STUDIO_ADMIN_USER_IDS = { -1 }` yang hanya berlaku di Studio (Player1 di Local Server).
+  Server memberi atribut pemain `AelAdmin` agar klien tahu kapan panel ditampilkan; setiap
+  `AdminCommand` tetap diperiksa ulang di server (admin, jenis perintah, boolean, rate limit 5/dtk).
+- Tombol "Batalkan ronde" harus ditekan dua kali dalam 3 detik (cegah salah klik saat lomba).
+- `RoundState` ditambah `locked` agar panel admin bisa menampilkan status Kunci server.
+- Klien punya satu pendengar `RoundState` (`src/client/RoundStateStore.luau`): event remote yang tiba
+  sebelum ada pendengar hanya diantar ke pendengar pertama, jadi UI lain berlangganan lewat store ini.
+- Papan rekor: `UpdateAsync` hanya menulis bila waktu baru lebih cepat; tanpa session lock karena
+  nilainya satu angka minimum per pemain (aman dari balapan antarserver). Papan diperbarui tiap
+  60 detik dan 8 detik setelah ada kiriman waktu. Waktu ronde lomba juga masuk papan rekor.
+- Papan `RoundBoard` di lobby menampilkan maksimal 12 baris hasil ronde terakhir.
 - Tambahan di lobby: papan aturan dan papan `RoundBoard` (hasil ronde terakhir, diisi Task 10).
 
 ## Penyesuaian Task 6 untuk sesi lokal
